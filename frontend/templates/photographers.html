@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Photographer Profiles | CaptureMoments{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Creative Roster</span>
+    <h1>Photographer Profiles</h1>
+    <p class="page-lead">
+      Explore specialties, camera gear, client ratings, and transparent hourly rates for each photographer.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Quick Search Filter -->
+    <div class="search-toolbar">
+      <label for="photographerSearch" class="sr-only">Search photographers by name, city, or specialty</label>
+      <input
+        type="search"
+        id="photographerSearch"
+        class="search-input"
+        placeholder="Search by name, city (e.g. New York), or specialty (e.g. Portraits)..."
+      />
+    </div>
+
+    <!-- Detailed Profile Cards -->
+    <div class="profiles-list" id="profilesList">
+      {% for p in photographers %}
+      <article
+        class="profile-detail-card"
+        id="{{ p.id }}"
+        data-search="{{ (p.name ~ ' ' ~ p.title ~ ' ' ~ p.location ~ ' ' ~ p.specialty) | lower }}"
+      >
+        <div class="profile-photo-wrap">
+          <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}" loading="lazy" />
+        </div>
+
+        <div class="profile-info">
+          <div class="profile-top-row">
+            <div>
+              <span class="location-pill">{{ p.location }}</span>
+              <h2>{{ p.name }}</h2>
+              <p class="profile-role">{{ p.title }}</p>
+            </div>
+            <div class="profile-price-box">
+              <strong>${{ p.hourly_rate }}</strong>
+              <span>per hour</span>
+            </div>
+          </div>
+
+          <p class="profile-bio">{{ p.bio }}</p>
+
+          <div class="profile-specs">
+            <div class="spec-item">
+              <span class="spec-label">Experience</span>
+              <strong>{{ p.experience }}</strong>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Client Rating</span>
+              <strong>&#9733; {{ p.rating }} ({{ p.reviews_count }} reviews)</strong>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Primary Gear</span>
+              <strong>{{ p.gear }}</strong>
+            </div>
+          </div>
+
+          <div class="package-tags">
+            {% for pkg in p.packages %}
+              <span class="package-chip">{{ pkg }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="profile-actions">
+            <a href="{{ url_for('booking', photographer=p.id) }}" class="btn btn-primary">Book {{ p.name.split()[0] }}</a>
+            <a href="{{ url_for('gallery') }}" class="btn btn-outline">View Portfolio Work</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="gallery-empty hidden" id="profilesEmpty">
+      <p>No photographers match your search. Try clearing the search box.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

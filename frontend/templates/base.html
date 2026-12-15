@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}CaptureMoments | Photographer Booking System{% endblock %}</title>
+  <meta name="description" content="CaptureMoments – Book vetted professional photographers for weddings, portraits, events, and lifestyle sessions." />
+
+  <!-- Editorial Photography Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet served from frontend/static/css/style.css -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="{{ url_for('home') }}" class="brand-logo" aria-label="CaptureMoments Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CaptureMoments</strong>
+          <small>Photography Studio</small>
+        </span>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigation Links Between All Sections -->
+      <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('home') }}" class="{% if active_page == 'home' %}active{% endif %}">Home</a></li>
+          <li><a href="{{ url_for('about') }}" class="{% if active_page == 'about' %}active{% endif %}">About Us</a></li>
+          <li><a href="{{ url_for('gallery') }}" class="{% if active_page == 'gallery' %}active{% endif %}">Gallery</a></li>
+          <li><a href="{{ url_for('photographers') }}" class="{% if active_page == 'photographers' %}active{% endif %}">Photographers</a></li>
+          <li><a href="{{ url_for('booking') }}" class="{% if active_page == 'booking' %}active{% endif %}">Book Session</a></li>
+          <li><a href="{{ url_for('contact') }}" class="{% if active_page == 'contact' %}active{% endif %}">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          {% if current_user %}
+            <span class="user-pill" title="Signed in as {{ current_user.email }}">
+              Hi, {{ current_user.full_name.split()[0] }}
+            </span>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline btn-sm">Logout</a>
+          {% else %}
+            <a href="{{ url_for('auth') }}" class="btn btn-outline btn-sm {% if active_page == 'auth' %}active{% endif %}">Login / Register</a>
+          {% endif %}
+          <a href="{{ url_for('booking') }}" class="btn btn-primary btn-sm">Book Now</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Flash Messages (Success / Error / Info alerts from Flask) -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container flash-container" role="status" aria-live="polite">
+        {% for category, message in messages %}
+          <div class="flash-alert flash-{{ category }}">
+            <span>{{ message }}</span>
+            <button type="button" class="flash-close" aria-label="Dismiss message">&times;</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Main Page Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="{{ url_for('home') }}" class="brand-logo footer-logo">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </span>
+          <strong>CaptureMoments</strong>
+        </a>
+        <p class="footer-desc">
+          Curated professional photographers for weddings, studio portraits,
+          corporate galas, and authentic everyday stories.
+        </p>
+        <span class="cloud-badge">Local Edition &bull; AWS Architecture Ready</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="{{ url_for('about') }}">About Us</a></li>
+          <li><a href="{{ url_for('gallery') }}">Photographer Gallery</a></li>
+          <li><a href="{{ url_for('photographers') }}">Photographer Profiles</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Client Services</h4>
+        <ul>
+          <li><a href="{{ url_for('booking') }}">Book a Session</a></li>
+          <li><a href="{{ url_for('auth') }}">Login &amp; Registration</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Studio Desk</h4>
+        <ul class="footer-contact">
+          <li>412 Lenscraft Avenue, Suite 200</li>
+          <li>hello@capturemoments.example</li>
+          <li>+1 (555) 234-8910</li>
+          <li>Mon &ndash; Sat: 9:00 AM &ndash; 7:00 PM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; {{ current_year }} CaptureMoments Photographer Booking System. Built with Flask, HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Gallery Images -->
+  <div class="lightbox" id="lightboxModal" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+      <img src="" alt="" id="lightboxImage" />
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxMeta"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript served from frontend/static/js/main.js -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

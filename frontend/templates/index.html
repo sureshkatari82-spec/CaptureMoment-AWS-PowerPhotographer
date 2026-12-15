@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}CaptureMoments | Book Professional Photographers{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Curated Visual Storytelling</span>
+      <h1>Every Fleeting Moment, Framed Forever.</h1>
+      <p class="hero-lead">
+        Discover vetted wedding, portrait, and event photographers. Compare real
+        portfolios, transparent hourly rates, and reserve your session in minutes.
+      </p>
+      <div class="hero-cta-group">
+        <a href="{{ url_for('booking') }}" class="btn btn-primary btn-lg">Book a Photographer</a>
+        <a href="{{ url_for('gallery') }}" class="btn btn-outline btn-lg">Explore Gallery</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <strong>300+</strong>
+          <span>Sessions Captured</span>
+        </div>
+        <div class="stat-item">
+          <strong>4.9 &#9733;</strong>
+          <span>Client Rating</span>
+        </div>
+        <div class="stat-item">
+          <strong>48 hrs</strong>
+          <span>Preview Delivery</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curated Photography Collage -->
+    <div class="hero-collage" aria-label="Featured photography showcase">
+      <div class="collage-main">
+        <img
+          src="{{ url_for('static', filename='images/gallery-event.jpg') }}"
+          alt="Warm chandelier-lit gala celebration photography"
+          loading="eager"
+        />
+        <span class="photo-tag">Events &amp; Galas</span>
+      </div>
+      <div class="collage-stack">
+        <div class="collage-card">
+          <img
+            src="{{ url_for('static', filename='images/gallery-portrait.jpg') }}"
+            alt="Editorial studio portrait with Rembrandt lighting"
+            loading="eager"
+          />
+          <span class="photo-tag">Studio Portraits</span>
+        </div>
+        <div class="collage-card">
+          <img
+            src="{{ url_for('static', filename='images/photographer-1.jpg') }}"
+            alt="Outdoor daylight photographer with mirrorless camera"
+            loading="eager"
+          />
+          <span class="photo-tag">Natural Light</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Photographers Section -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Meet the Artists</span>
+        <h2>Featured Photographers</h2>
+      </div>
+      <a href="{{ url_for('photographers') }}" class="text-link">View all profiles &rarr;</a>
+    </div>
+
+    <div class="cards-grid three-col">
+      {% for p in photographers %}
+      <article class="photographer-card">
+        <div class="card-media">
+          <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }} - {{ p.title }}" loading="lazy" />
+          <span class="rate-badge">${{ p.hourly_rate }}/hr</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span class="location-pill">{{ p.location }}</span>
+            <span class="rating-pill">&#9733; {{ p.rating }} ({{ p.reviews_count }})</span>
+          </div>
+          <h3>{{ p.name }}</h3>
+          <p class="card-subtitle">{{ p.title }}</p>
+          <p class="card-text">{{ p.bio }}</p>
+          <div class="card-actions">
+            <a href="{{ url_for('photographers') }}#{{ p.id }}" class="btn btn-outline btn-sm">Profile</a>
+            <a href="{{ url_for('booking', photographer=p.id) }}" class="btn btn-primary btn-sm">Book Session</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Sample Gallery Preview Section -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Portfolio Highlights</span>
+        <h2>Recent Work From Our Gallery</h2>
+      </div>
+      <a href="{{ url_for('gallery') }}" class="text-link">Open full gallery &rarr;</a>
+    </div>
+
+    <div class="gallery-grid four-col">
+      {% for item in featured_gallery %}
+      <figure
+        class="gallery-card js-lightbox-trigger"
+        data-image="{{ url_for('static', filename=item.image) }}"
+        data-title="{{ item.title }}"
+        data-meta="{{ item.photographer }} &bull; {{ item.location }}"
+        tabindex="0"
+        role="button"
+        aria-label="Preview {{ item.title }}"
+      >
+        <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.title }}" loading="lazy" />
+        <figcaption class="gallery-overlay">
+          <span class="category-chip">{{ item.category | capitalize }}</span>
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.photographer }} &bull; {{ item.location }}</p>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-center-header">
+      <span class="eyebrow">Simple Booking Flow</span>
+      <h2>From Discovery to Delivered Gallery</h2>
+      <p>Three straightforward steps to lock in your photography session.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-number">01</span>
+        <h3>Explore Styles &amp; Profiles</h3>
+        <p>Browse real photography portfolios and compare camera styles, specialties, and hourly pricing.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">02</span>
+        <h3>Reserve Date &amp; Duration</h3>
+        <p>Pick your preferred photographer, shoot location, and session length with instant price estimates.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">03</span>
+        <h3>Shoot &amp; Receive Memories</h3>
+        <p>Enjoy a relaxed, guided photoshoot and receive curated high-resolution edited images.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bottom Call To Action -->
+<section class="section cta-banner-section">
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <span class="eyebrow eyebrow-light">Ready When You Are</span>
+        <h2>Have an upcoming wedding, portrait, or event?</h2>
+        <p>Create an account or jump straight into our booking form to reserve your photographer.</p>
+      </div>
+      <div class="cta-banner-actions">
+        <a href="{{ url_for('booking') }}" class="btn btn-light btn-lg">Start Booking</a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg">Ask a Question</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

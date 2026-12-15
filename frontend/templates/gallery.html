@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Photographer Gallery | CaptureMoments{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Visual Archive</span>
+    <h1>Photographer Gallery</h1>
+    <p class="page-lead">
+      Filter our curated collection by style and click any photograph to inspect it in full view.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Category Filter Bar -->
+    <div class="filter-bar" role="tablist" aria-label="Filter gallery by category">
+      {% for cat in categories %}
+        <a
+          href="{{ url_for('gallery', category=cat) }}"
+          class="filter-btn js-gallery-filter {% if selected_category == cat %}active{% endif %}"
+          data-filter="{{ cat }}"
+        >
+          {{ cat | capitalize }}
+        </a>
+      {% endfor %}
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid three-col" id="galleryGrid">
+      {% for item in gallery_items %}
+      <figure
+        class="gallery-card gallery-card-tall js-lightbox-trigger"
+        data-category="{{ item.category }}"
+        data-image="{{ url_for('static', filename=item.image) }}"
+        data-title="{{ item.title }}"
+        data-meta="{{ item.photographer }} &bull; {{ item.location }} &mdash; {{ item.description }}"
+        tabindex="0"
+        role="button"
+        aria-label="View {{ item.title }}"
+      >
+        <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.title }}" loading="lazy" />
+        <figcaption class="gallery-overlay">
+          <span class="category-chip">{{ item.category | capitalize }}</span>
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.photographer }} &bull; {{ item.location }}</p>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+
+    <div class="gallery-empty hidden" id="galleryEmpty">
+      <p>No photographs matched that category yet.</p>
+    </div>
+
+    <div class="section-cta-center">
+      <p>Love what you see?</p>
+      <a href="{{ url_for('booking') }}" class="btn btn-primary btn-lg">Book a Shoot Like This</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

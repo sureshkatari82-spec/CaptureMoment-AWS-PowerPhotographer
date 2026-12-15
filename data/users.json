@@ -1,0 +1,18 @@
+[
+  {
+    "id": "USR-4CECAAEE",
+    "full_name": "katari suresh",
+    "email": "sureshkatari82@gmail.com",
+    "phone": "9391396134",
+    "password_hash": "pbkdf2:sha256:1000000$9S1TKQDs5n7CYve4$5b750d8fc6379958fc961a04d1d2ed2f2a38c95c8551cfe3dafa6e98dc84f927",
+    "created_at": "2026-12-15 14:30:41"
+  },
+  {
+    "id": "USR-2F85023C",
+    "full_name": "NANDINI M",
+    "email": "mundlanandini12@gmail.com",
+    "phone": "95642610621",
+    "password_hash": "pbkdf2:sha256:1000000$4WcsfKBVJiGW66Z7$db419c7d3b0be500ec484e6a822d16862b9611ff13dab8d20a8f9229f1d8b4e0",
+    "created_at": "2026-12-15 15:00:00"
+  }
+]

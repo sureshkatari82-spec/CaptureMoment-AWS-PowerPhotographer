@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | CaptureMoments{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Get In Touch</span>
+    <h1>Contact Us</h1>
+    <p class="page-lead">
+      Have questions about custom packages, availability, or destination shoots? Send our studio desk a note.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <!-- Left: Contact Form -->
+    <div class="form-card">
+      <h2>Send a Message</h2>
+      <p class="form-intro">We typically reply within one business day.</p>
+
+      <form method="POST" action="{{ url_for('contact') }}" class="styled-form">
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="contact_name">Your Name</label>
+            <input
+              type="text"
+              id="contact_name"
+              name="name"
+              required
+              placeholder="Sam Taylor"
+              value="{{ current_user.full_name if current_user else '' }}"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="contact_email">Your Email</label>
+            <input
+              type="email"
+              id="contact_email"
+              name="email"
+              required
+              placeholder="sam@example.com"
+              value="{{ current_user.email if current_user else '' }}"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contact_subject">Subject</label>
+          <input
+            type="text"
+            id="contact_subject"
+            name="subject"
+            required
+            placeholder="Custom wedding package inquiry"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="contact_message">Message</label>
+          <textarea
+            id="contact_message"
+            name="message"
+            rows="5"
+            required
+            placeholder="Share your event date, city, and any questions you have..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+      </form>
+    </div>
+
+    <!-- Right: Studio Details + FAQ -->
+    <aside class="contact-sidebar">
+      <div class="info-card">
+        <h3>Studio Headquarters</h3>
+        <ul class="contact-info-list">
+          <li><strong>Address:</strong> 412 Lenscraft Avenue, Suite 200, San Francisco, CA</li>
+          <li><strong>Email:</strong> hello@capturemoments.example</li>
+          <li><strong>Phone:</strong> +1 (555) 234-8910</li>
+          <li><strong>Hours:</strong> Monday &ndash; Saturday, 9:00 AM &ndash; 7:00 PM</li>
+        </ul>
+      </div>
+
+      <div class="info-card faq-card">
+        <h3>Quick Answers</h3>
+        <div class="faq-item">
+          <button type="button" class="faq-question js-faq-toggle">How early should I book a photographer?</button>
+          <div class="faq-answer">
+            <p>For weddings and full-day events, 2&ndash;4 months ahead is ideal. Portraits and studio sessions can often be booked 1&ndash;2 weeks in advance.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question js-faq-toggle">When will I receive my edited photos?</button>
+          <div class="faq-answer">
+            <p>You receive highlight previews within 48 hours and your full color-graded gallery within 7&ndash;10 business days.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question js-faq-toggle">Can I reschedule if the weather changes?</button>
+          <div class="faq-answer">
+            <p>Yes! Outdoor shoots include one complimentary weather reschedule up to 48 hours before the session.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

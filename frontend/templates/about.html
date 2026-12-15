@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}About Us | CaptureMoments{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Our Story</span>
+    <h1>Built for Memorable Moments &amp; Effortless Booking</h1>
+    <p class="page-lead">
+      CaptureMoments connects people celebrating life's milestones with vetted,
+      passionate photographers—paired with transparent pricing and modern cloud-ready design.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two-col-split">
+    <div class="about-visual">
+      <img
+        src="{{ url_for('static', filename='images/photographer-3.jpg') }}"
+        alt="CaptureMoments photographer overlooking city skyline at dusk"
+        class="rounded-feature-img"
+      />
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow">Who We Are</span>
+      <h2>Making Professional Photography Accessible</h2>
+      <p>
+        Finding the right photographer used to mean endless back-and-forth emails,
+        unclear pricing, and scattered portfolios. CaptureMoments brings everything
+        into one calm, curated space.
+      </p>
+      <p>
+        Whether you are planning an intimate golden-hour engagement, refreshing
+        studio headshots, or documenting a company gala, our platform lets you
+        browse real work, match with a specialist, and confirm your booking in minutes.
+      </p>
+
+      <div class="value-list">
+        <div class="value-item">
+          <strong>Vetted Talent</strong>
+          <span>Every photographer is reviewed for lighting mastery, reliability, and editing consistency.</span>
+        </div>
+        <div class="value-item">
+          <strong>Clear Hourly Rates</strong>
+          <span>Know your estimated session cost upfront before submitting a booking request.</span>
+        </div>
+        <div class="value-item">
+          <strong>Direct Communication</strong>
+          <span>Share event timelines, locations, and creative inspiration right in your booking notes.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Future AWS Cloud Roadmap (Informational Only - No AWS Integrated Yet) -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-center-header">
+      <span class="eyebrow">Engineering Roadmap</span>
+      <h2>Powered by Flask Today, AWS Cloud Tomorrow</h2>
+      <p>
+        This starter release runs completely locally using Python Flask and JSON
+        storage. In upcoming phases, we will scale it with AWS services:
+      </p>
+    </div>
+
+    <div class="roadmap-grid">
+      <div class="roadmap-card">
+        <h3>AWS EC2</h3>
+        <p>Host the Python Flask application on a scalable Linux cloud server for public web access.</p>
+      </div>
+      <div class="roadmap-card">
+        <h3>Amazon DynamoDB</h3>
+        <p>Replace local JSON files with a fast, managed NoSQL database for users and bookings.</p>
+      </div>
+      <div class="roadmap-card">
+        <h3>Amazon SNS</h3>
+        <p>Send instant email and SMS booking confirmations whenever a client reserves a session.</p>
+      </div>
+      <div class="roadmap-card">
+        <h3>IAM &amp; CloudWatch</h3>
+        <p>Secure permissions with least-privilege roles and monitor server health and logs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
