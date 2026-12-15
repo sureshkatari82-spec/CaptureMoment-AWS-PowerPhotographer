@@ -15,7 +15,26 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 # Locate the project root and `data/` directory
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BASE_DIR, "data")
+REPO_DATA_DIR = os.path.join(BASE_DIR, "data")
+
+
+def _resolve_data_dir():
+    """
+    Use `data/` locally, or `/tmp/capturemoments_data` on read-only serverless
+    environments like Vercel where the deployment directory cannot be written to.
+    """
+    if os.environ.get("VERCEL"):
+        return os.path.join("/tmp", "capturemoments_data")
+    if os.path.exists(REPO_DATA_DIR):
+        if os.access(REPO_DATA_DIR, os.W_OK):
+            return REPO_DATA_DIR
+        return os.path.join("/tmp", "capturemoments_data")
+    if os.access(BASE_DIR, os.W_OK):
+        return REPO_DATA_DIR
+    return os.path.join("/tmp", "capturemoments_data")
+
+
+DATA_DIR = _resolve_data_dir()
 
 USERS_FILE = os.path.join(DATA_DIR, "users.json")
 BOOKINGS_FILE = os.path.join(DATA_DIR, "bookings.json")
@@ -138,12 +157,17 @@ def _ensure_data_dir():
 
 
 def _read_json(filepath, default=None):
-    """Read a JSON file safely, returning `default` if it does not exist."""
+    """Read a JSON file safely, falling back to repo seed data if using /tmp."""
     _ensure_data_dir()
-    if not os.path.exists(filepath):
-        return [] if default is None else default
+    target_path = filepath
+    if not os.path.exists(target_path):
+        seed_path = os.path.join(REPO_DATA_DIR, os.path.basename(filepath))
+        if target_path != seed_path and os.path.exists(seed_path):
+            target_path = seed_path
+        else:
+            return [] if default is None else default
     try:
-        with open(filepath, "r", encoding="utf-8") as file:
+        with open(target_path, "r", encoding="utf-8") as file:
             return json.load(file)
     except (json.JSONDecodeError, OSError):
         return [] if default is None else default

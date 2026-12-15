@@ -7,6 +7,7 @@ and our local JSON data helpers (in `backend/storage.py`).
 """
 
 import os
+import sys
 from datetime import date
 from flask import (
     Flask,
@@ -18,6 +19,11 @@ from flask import (
     session,
     url_for,
 )
+
+# Ensure project root is on sys.path for both local runs and Vercel serverless imports
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
 
 from backend.storage import (
     authenticate_user,
@@ -31,7 +37,6 @@ from backend.storage import (
 )
 
 # Resolve paths to the separate `frontend/templates` and `frontend/static` folders
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE_DIR = os.path.join(BASE_DIR, "frontend", "templates")
 STATIC_DIR = os.path.join(BASE_DIR, "frontend", "static")
 
@@ -281,5 +286,5 @@ def health():
 
 
 if __name__ == "__main__":
-    # Run the development server on port 5000
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    # Run the development server on 0.0.0.0:5000 for local Wi-Fi testing
+    app.run(host="0.0.0.0", port=5000, debug=True)
