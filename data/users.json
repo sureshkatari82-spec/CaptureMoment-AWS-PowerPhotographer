@@ -14,5 +14,13 @@
     "phone": "95642610621",
     "password_hash": "pbkdf2:sha256:1000000$4WcsfKBVJiGW66Z7$db419c7d3b0be500ec484e6a822d16862b9611ff13dab8d20a8f9229f1d8b4e0",
     "created_at": "2026-12-15 15:00:00"
+  },
+  {
+    "id": "USR-F7CE212D",
+    "full_name": "somanthreddy",
+    "email": "somanthreddy31@gmail.com",
+    "phone": "9652056936",
+    "password_hash": "pbkdf2:sha256:1000000$CV3q0sIDuweALZQ8$1d3f5db4817f6c579941f33a72b5992664776548c32c3557143e027c4df37992",
+    "created_at": "2026-12-16 11:35:26"
   }
 ]
